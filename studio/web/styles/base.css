@@ -1,0 +1,22 @@
+  :root{
+    --violet:#6b4ef5;
+    --violet-deep:#5a3ee0;
+    --violet-soft:#efeaff;
+    --violet-line:#e7e2f8;
+    --ink:#14131a;
+    --ink-2:#3d3a4d;
+    --mute:#6f687e;
+    --mute-2:#777086;
+    --side:#f6f4ff;
+    --line:#e7e3f1;
+    --surface:#fbfafe;
+    --gutter:clamp(20px,3.6vw,48px);
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none !important}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:#fff;display:flex;overflow:hidden;-webkit-font-smoothing:antialiased;
+  }

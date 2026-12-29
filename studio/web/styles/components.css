@@ -1,0 +1,25 @@
+  /* 列表页 */
+  .page{max-width:1440px;margin-inline:auto;padding:30px var(--gutter) 40px}
+  .page h2{font-size:clamp(26px,3vw,34px);font-weight:740;line-height:1.2;letter-spacing:-.035em;margin-bottom:7px}
+  .page .hint,.gallery-lead{font-size:14px;color:var(--mute);line-height:1.6}
+  .wrow{
+    display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:11px;
+    padding:14px 16px;margin-bottom:8px;background:#fff
+  }
+  .wrow .w2{font-size:13px;color:var(--mute);line-height:1.6}
+  .wrow .acts{margin-left:auto;display:flex;gap:6px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;
+    font:inherit;font-size:13px;line-height:1.25;padding:6px 10px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;cursor:pointer;color:var(--ink-2);text-decoration:none
+  }
+  .btn:hover{border-color:#cfc3fc;background:#faf8ff;color:var(--violet-deep)}
+  .btn.primary{background:var(--violet);border-color:var(--violet);color:#fff}
+  .btn.primary:hover{background:var(--violet-deep);color:#fff}
+  .btn:disabled{opacity:.55;cursor:default}
+  .empty{
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:14px;color:var(--mute);padding:24px;border:1px dashed var(--line);
+    border-radius:11px;background:var(--card)
+  }
+  :is(button,a,summary,input,textarea,select):focus-visible{outline:2px solid var(--violet-deep);outline-offset:2px}

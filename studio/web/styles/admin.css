@@ -1,0 +1,228 @@
+  /* ---------- 企业管理后台（与 PPT Studio 紫白冷静体系一致 · 账本式精简布局） ---------- */
+  .admin-page{
+    min-height:100%;
+    background:
+      radial-gradient(ellipse 72% 34% at 50% -10%, #6b4ef510, transparent 68%),
+      var(--surface);
+  }
+  .admin-inner{max-width:1080px;margin-inline:auto}
+
+  /* 顶部抬头 */
+  .admin-head{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .admin-head h2{
+    margin:0;color:var(--ink);font-size:clamp(26px,3vw,32px);font-weight:750;
+    letter-spacing:-.03em;line-height:1.18;
+  }
+  .admin-sub{margin:6px 0 0;font-size:13.5px;color:var(--mute);line-height:1.55}
+  .admin-head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  .admin-state-pill{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:600;border:1px solid #ccebd9;background:#ecf8f2;color:#137347;
+  }
+  .admin-state-pill::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:#189a5f;flex:none;
+  }
+  .admin-state-pill.is-draining{
+    border-color:#f3d69d;background:#fff7e6;color:#8a5305;
+  }
+  .admin-state-pill.is-draining::before{background:#d9820b}
+
+  /* 分段导航栏（沿用任务中心视觉节奏） */
+  .admin-toolbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-bottom:22px;padding:7px;
+    background:#fff;border:1px solid #e7e1f4;border-radius:13px;
+  }
+  .admin-tabs{
+    display:inline-flex;align-items:center;gap:3px;padding:2px;
+    background:#f5f2fc;border-radius:9px;max-width:100%;overflow-x:auto;
+  }
+  .admin-tab{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid transparent;background:transparent;color:var(--mute);
+    font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:7px;
+    cursor:pointer;white-space:nowrap;transition:background .14s,color .14s;
+  }
+  .admin-tab:hover{color:var(--ink);background:#ece6fa}
+  .admin-tab.is-active{
+    background:#fff;color:var(--violet-deep);border-color:#e2daf7;
+    box-shadow:0 1px 4px rgba(56,34,128,.08);
+  }
+  .admin-panel[hidden]{display:none}
+  .admin-note{font-size:13px;color:var(--mute);line-height:1.55}
+
+  /* 概览：统一四栏指标账本条（无多余浮空阴影） */
+  .admin-kpi-strip{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;
+    margin-bottom:18px;
+  }
+  .admin-kpi{
+    padding:18px 20px;border-right:1px solid var(--line);min-width:0;
+  }
+  .admin-kpi:last-child{border-right:0}
+  .admin-kpi-label{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+  .admin-kpi-value{
+    font-size:clamp(24px,2.4vw,30px);font-weight:750;letter-spacing:-.03em;color:var(--ink);
+    font-variant-numeric:tabular-nums;line-height:1.1;
+  }
+  .admin-kpi-meta{margin-top:6px;font-size:12px;color:var(--mute-2);font-variant-numeric:tabular-nums}
+
+  /* 概览下方两栏 */
+  .admin-split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+  .admin-card{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;
+  }
+  .admin-card + .admin-card{margin-top:16px}
+  .admin-card-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .admin-card-head h3{font-size:15.5px;font-weight:700;color:var(--ink);margin:0}
+  .admin-card-desc{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+
+  /* 模型占比条 + 近 7 日趋势条 */
+  .admin-bars{display:flex;flex-direction:column;gap:12px}
+  .admin-bar-row{display:grid;grid-template-columns:126px minmax(0,1fr) 56px;align-items:center;gap:10px;font-size:13px}
+  .admin-bar-name{color:var(--ink-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-bar-track{height:9px;background:#f3f0fb;border-radius:999px;overflow:hidden}
+  .admin-bar-fill{height:100%;background:var(--violet);border-radius:999px;min-width:4px}
+  .admin-bar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);font-size:12.5px}
+
+  .admin-spark{
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;align-items:end;
+    height:92px;padding-top:16px;margin-top:18px;border-top:1px solid var(--line);
+  }
+  .admin-spark-col{display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .admin-spark-num{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+  .admin-spark-bar{width:min(28px,72%);background:#ddd4fb;border-radius:5px 5px 2px 2px;min-height:4px;transition:background .15s}
+  .admin-spark-col.is-today .admin-spark-bar{background:var(--violet)}
+  .admin-spark-day{font-size:11px;color:var(--mute-2);font-variant-numeric:tabular-nums}
+
+  /* 发版排空面板（视觉重点） */
+  .admin-drain-card{border-color:#e1d9f7;background:linear-gradient(180deg,#ffffff 0%,#faf8ff 100%)}
+  .admin-drain-card.is-draining{border-color:#f2d399;background:linear-gradient(180deg,#fffdf8 0%,#fff7e8 100%)}
+  .admin-drain-metrics{
+    display:flex;gap:16px;padding:12px 14px;border-radius:9px;background:#fff;
+    border:1px solid var(--line);margin-bottom:14px;font-size:13px;
+  }
+  .admin-drain-metrics div{display:flex;flex-direction:column;gap:2px}
+  .admin-drain-metrics strong{font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .admin-drain-metrics span{font-size:12px;color:var(--mute)}
+  .admin-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .admin-field label{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .admin-field input[type="text"],
+  .admin-field input[type="number"],
+  .admin-field input[type="search"],
+  .admin-field select{
+    width:100%;min-height:36px;padding:6px 10px;border:1px solid #dfd8ef;border-radius:8px;
+    background:#fff;color:var(--ink);font:inherit;font-size:13.5px;
+  }
+  .admin-field input:focus,.admin-field select:focus{border-color:var(--violet);outline:0;box-shadow:0 0 0 3px #efe9fc}
+  .admin-field small{font-size:12px;color:var(--mute);line-height:1.45}
+
+  .btn.danger{border-color:#f1c7cf;color:#a31d37;background:#fff}
+  .btn.danger:hover{border-color:#dc8a9a;background:#fff2f4;color:#8e142c}
+  .btn.warn{background:#b86b04;border-color:#b86b04;color:#fff}
+  .btn.warn:hover{background:#9b5a03;color:#fff}
+
+  /* 员工与审计数据表 */
+  .admin-filter-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;
+    margin-bottom:14px;
+  }
+  .admin-filter-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .admin-chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    font:inherit;font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:999px;cursor:pointer;
+  }
+  .admin-chip:hover{border-color:#cfc3fc;color:var(--violet-deep)}
+  .admin-chip.is-active{background:var(--violet-soft);border-color:#d4c7fb;color:var(--violet-deep);font-weight:600}
+
+  .admin-table-wrap{
+    background:#fff;border:1px solid var(--line);border-radius:13px;overflow-x:auto;
+  }
+  .admin-table{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+  .admin-table th{
+    text-align:left;padding:11px 14px;font-size:12px;font-weight:600;color:var(--mute);
+    background:#faf9fd;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .admin-table td{
+    padding:12px 14px;border-bottom:1px solid #f0edf7;color:var(--ink-2);vertical-align:middle;
+  }
+  .admin-table tr:last-child td{border-bottom:0}
+  .admin-table tr:hover td{background:#fcfbff}
+  .admin-user-cell strong{display:block;color:var(--ink);font-weight:600}
+  .admin-user-cell span{font-size:12px;color:var(--mute-2)}
+  .admin-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .admin-row-actions{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .admin-row-actions .btn{min-height:28px;padding:3px 9px;font-size:12px;white-space:nowrap}
+
+  /* 语义状态标签 */
+  .admin-tag{
+    display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+    font-size:11.5px;font-weight:600;white-space:nowrap;
+  }
+  .admin-tag.ok{background:#ecf8f2;color:#137347}
+  .admin-tag.warn{background:#fff7e6;color:#8a5305}
+  .admin-tag.danger{background:#fff2f4;color:#a31d37}
+  .admin-tag.violet{background:var(--violet-soft);color:var(--violet-deep)}
+  .admin-tag.neutral{background:#f2f0f7;color:var(--mute)}
+
+  /* 全局策略表单 */
+  .admin-policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+  .admin-check-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .admin-check-item{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fcfbff;cursor:pointer;
+  }
+  .admin-check-item:hover{border-color:#d4c7fb}
+  .admin-check-item span{display:flex;flex-direction:column;gap:2px}
+  .admin-check-item strong{font-size:13.5px;color:var(--ink);font-weight:600}
+  .admin-check-item small{font-size:12px;color:var(--mute)}
+  .admin-check-item input[type="checkbox"]{width:17px;height:17px;accent-color:var(--violet);flex:none}
+  .admin-policy-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  }
+  .admin-policy-btns{display:flex;align-items:center;gap:8px}
+
+  /* 个人调额度原生弹窗 */
+  .admin-dialog{
+    margin:auto;width:min(94vw,460px);border:1px solid var(--line);border-radius:14px;
+    padding:0;background:#fff;color:var(--ink);box-shadow:0 24px 64px rgba(20,16,45,.2);
+  }
+  .admin-dialog::backdrop{background:rgba(15,12,32,.36)}
+  .admin-dialog-head{
+    display:flex;align-items:center;justify-content:space-between;padding:16px 20px;
+    border-bottom:1px solid var(--line);
+  }
+  .admin-dialog-head h3{font-size:16px;font-weight:700;margin:0}
+  .admin-dialog-body{padding:18px 20px}
+  .admin-radio-group{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .admin-radio-opt{
+    display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);
+    border-radius:9px;cursor:pointer;font-size:13px;
+  }
+  .admin-radio-opt:has(input:checked){border-color:#b9a4f5;background:#faf8ff}
+  .admin-radio-opt input{accent-color:var(--violet)}
+  .admin-dialog-foot{
+    display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;
+    border-top:1px solid var(--line);background:#faf9fd;
+  }
+
+  @media (max-width: 900px){
+    .admin-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .admin-kpi:nth-child(2){border-right:0}
+    .admin-kpi:nth-child(1),.admin-kpi:nth-child(2){border-bottom:1px solid var(--line)}
+    .admin-split,.admin-policy-grid{grid-template-columns:1fr}
+  }
+  @media (max-width: 560px){
+    .admin-kpi-strip{grid-template-columns:1fr}
+    .admin-kpi{border-right:0;border-bottom:1px solid var(--line)}
+    .admin-kpi:last-child{border-bottom:0}
+  }

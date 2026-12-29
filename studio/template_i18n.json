@@ -1,0 +1,421 @@
+{
+  "layout": {
+    "presentation_core": {
+      "name": "通用宽屏演示",
+      "intro": "20 种 16:9 页型，覆盖标题、章节、图文、对比、截图、流程和数据。",
+      "useCase": "日常汇报、产品介绍、团队分享",
+      "guide": "题材还未确定时可以从这里开始。把现有提纲和关键图表交给创作台，长表格可单独用「表格摘要」页归纳。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "团队年度成果分享",
+        "SUBTITLE": "成果、难点与下一步",
+        "PAGE_TITLE": "本期交付的三项成果"
+      }
+    },
+    "report_core": {
+      "name": "数据与评审报告",
+      "intro": "双母版组织封面与正文，页眉、页脚和页码贯穿全套，另有指标、图表、表格和附录。",
+      "useCase": "经营分析、项目评审、研究报告",
+      "guide": "准备每章的一句结论、数据口径及原始表格。需要会后传阅或证据较多时，这套比通用演示更便于查找上下文。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "季度经营评审",
+        "SUBTITLE": "关键指标、偏差与行动",
+        "PAGE_TITLE": "收入偏差来自两项因素"
+      }
+    },
+    "presentation_core_43": {
+      "name": "通用投影演示",
+      "intro": "16 种 4:3 页型，覆盖标题、图文、对比、指标、流程和表格，适配较窄的传统投影画面。",
+      "useCase": "教室投影、旧设备会场、学术讲座",
+      "guide": "先确认场地的投影比例。较长的并列内容可以改成上下分区，每页集中呈现一条结论。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "课堂研究报告",
+        "SUBTITLE": "研究问题、方法与发现",
+        "PAGE_TITLE": "本节要回答的问题"
+      }
+    },
+    "editorial_bleed": {
+      "name": "满幅图片演示",
+      "intro": "图片延伸至画布边缘，支持满幅封面、单双栏分割、压图引语和多图拼排，文字区可加蒙层。",
+      "useCase": "品牌故事、案例展示、视觉发布",
+      "guide": "上传清晰主图并指出人物或产品位置，便于保留裁切空间。把数据和文字压缩成短标题或图注。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "从一座旧厂房开始",
+        "SUBTITLE": "一个空间改造案例",
+        "PAGE_TITLE": "保留一座旧厂房的结构"
+      }
+    },
+    "xiaohongshu_post": {
+      "name": "小红书图文",
+      "intro": "3:4 竖版页型以单列阅读为主，包含编号清单、叠放卡片、图上文下和步骤页。",
+      "useCase": "小红书笔记、图文教程、种草清单",
+      "guide": "写出笔记标题、每张图卡的要点和素材顺序。适合制作可继续在 PowerPoint 编辑的一组图文页。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "新手入门的三件事",
+        "SUBTITLE": "一份可以照着做的图文指南",
+        "PAGE_TITLE": "先准备这三样"
+      }
+    },
+    "story_vertical": {
+      "name": "手机竖屏故事",
+      "intro": "9:16 竖版结构，文字留开顶部和底部的界面遮挡区，配有满幅图片、列表和步骤页。",
+      "useCase": "手机端故事、竖屏宣讲、短视频封面",
+      "guide": "按一屏一个动作或观点提供素材。发布平台有额外按钮或字幕时，可以在需求中注明要预留的位置。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "一次城市漫步",
+        "SUBTITLE": "手机竖屏故事示例",
+        "PAGE_TITLE": "第一站，从街角出发"
+      }
+    },
+    "moments_square": {
+      "name": "社交方图卡片",
+      "intro": "1:1 正方形结构，包含双栏、三行、居中配图与满幅图片，可组织成连续卡片。",
+      "useCase": "朋友圈海报、社群卡片、方图品牌展示",
+      "guide": "每张卡片只保留一条主消息。提交文案、配图及需要突出的人名、日期或行动信息。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "周末工作坊",
+        "SUBTITLE": "社群活动卡片示例",
+        "PAGE_TITLE": "带上你的第一个点子"
+      }
+    }
+  },
+  "style": {
+    "consulting-decision": {
+      "name": "方案决策汇报",
+      "intro": "先交代待决事项与推荐结论，再用少量证据、备选方案和风险支持一个判断。",
+      "useCase": "管理层决策、方案比选、内部立项",
+      "guide": "写清请谁决定什么，给出备选项、取舍标准和还未拿到的证据。适合在会上快速形成决策。",
+      "installVerified": true
+    },
+    "operating-review": {
+      "name": "月度与季度经营复盘",
+      "intro": "围绕结果、偏差、原因和行动展开，保持不同周期的指标结构一致。",
+      "useCase": "月报、季度经营会、KPI 回顾",
+      "guide": "准备实际值、目标值、上期值和指标定义，再标注需要负责人承诺的动作与期限。",
+      "installVerified": true
+    },
+    "mbb-consulting": {
+      "name": "咨询式战略报告",
+      "intro": "以可独立阅读的完整结论作页标题，用编号图表、侧栏要点和脚注承载密集论证。",
+      "useCase": "战略诊断、尽职调查、董事会读本",
+      "guide": "提供连续的证据链和数据来源。适合需要会后流转的长报告，读者可沿着页标题追读结论。",
+      "installVerified": true
+    },
+    "solution-proposal": {
+      "name": "客户解决方案",
+      "intro": "先复述客户现状和成功标准，再说明方案、实施范围、交付节奏、投入和风险。",
+      "useCase": "售前交流、客户提案、投标答辩",
+      "guide": "提供客户原话、现有约束、预算范围和能承诺的交付。写明希望客户做出的下一步决定。",
+      "installVerified": true
+    },
+    "investor-pitch": {
+      "name": "融资路演",
+      "intro": "从市场变化和切入时机讲起，再展示真实需求、产品验证、增长、团队与本轮用途。",
+      "useCase": "融资 BP、投资人路演、项目推介",
+      "guide": "上传可核验的增长、订单或使用数据，注明时间、定义与来源。给出融资目标和资金用途。",
+      "installVerified": true
+    },
+    "product-launch": {
+      "name": "产品发布演示",
+      "intro": "从用户遇到的问题开场，先用演示画面证明能力，再解释收益和下一步。",
+      "useCase": "新品发布、功能上线、产品演示",
+      "guide": "为每个卖点准备截图、录屏或使用前后样例，注明目标用户和希望他们采取的行动。",
+      "installVerified": true
+    },
+    "workshop-teaching": {
+      "name": "工作坊与实操教学",
+      "intro": "把教学目标拆成示范、当场练习和检验理解的任务，适合一边讲一边做。",
+      "useCase": "内部培训、实操带教、课堂工作坊",
+      "guide": "提供学员水平、时长、工具与练习答案。让每个环节产出一个可以检查的结果。",
+      "installVerified": true
+    },
+    "duty-manual": {
+      "name": "制度与操作手册",
+      "intro": "先解释规则背后的机制和判断依据，再把岗位动作、边界和异常情况串成查阅路径。",
+      "useCase": "制度宣讲、操作手册、合规培训",
+      "guide": "上传正式条文、实际流程和容易误判的案例。提供岗位分工与需要升级处理的条件。",
+      "installVerified": true
+    },
+    "technical-deepdive": {
+      "name": "技术原理与架构",
+      "intro": "沿着机制、约束、取舍和可观测证据解释系统，让技术判断有出处。",
+      "useCase": "架构评审、技术选型、工程深度分享",
+      "guide": "准备系统图、接口、样例数据或日志，写清什么条件下结论才成立，以及替代方案的成本。",
+      "installVerified": true
+    },
+    "incident-postmortem": {
+      "name": "故障与事件复盘",
+      "intro": "按发现、响应、恢复重建时间线，分析促成因素，再落到可验证的改进动作。",
+      "useCase": "线上故障、交付事故、运营事件复盘",
+      "guide": "提供带时间的日志、告警和处理记录。为改进项写明负责人、完成期限和验证指标。",
+      "installVerified": true
+    },
+    "academic-research": {
+      "name": "学术研究汇报",
+      "intro": "按研究问题、方法、结果和讨论组织证据，并保留局限和成立条件。",
+      "useCase": "论文答辩、课题阶段汇报、研究报告",
+      "guide": "提供研究设计、数据图、参考文献和已知局限。注明最重要的发现对应哪张图、哪组数据。",
+      "installVerified": true
+    },
+    "science-explainer": {
+      "name": "大众科普讲解",
+      "intro": "从听众熟悉的现象切入，用视觉类比和观察证据逐层建立概念。",
+      "useCase": "公众科普、知识分享、技术入门",
+      "guide": "写明听众已知什么、常见疑问和类比到哪里失效。准备一张能帮助读者理解的示意图或实验结果。",
+      "installVerified": true
+    },
+    "narrative-keynote": {
+      "name": "故事型主题演讲",
+      "intro": "围绕一个观点，从熟悉情境写到冲突、转折和行动，页面为现场讲述留足空间。",
+      "useCase": "大会主题演讲、经验分享、个人故事",
+      "guide": "先写下希望观众记住的一句话，再提供真实人物、场景或转折。关键页留给能独立讲述的画面。",
+      "installVerified": true
+    },
+    "creative-pitch": {
+      "name": "品牌与创意提案",
+      "intro": "从一个真实受众洞察推出核心创意，再用不同触点的样稿说明这个想法如何落地。",
+      "useCase": "广告比稿、品牌活动、创意竞标",
+      "guide": "提供受众原话、业务目标和已有样稿。让海报、社媒或线下方案都能回到同一个核心创意。",
+      "installVerified": true
+    }
+  },
+  "deck": {
+    "中国电信": {
+      "name": "中国电信 · 政企数字化方案",
+      "intro": "白底、红灰页眉、城市线稿与底部红色飘带，含封面、目录、章节、正文和结束页。",
+      "useCase": "政企数字化、转型规划、客户汇报",
+      "guide": "适合已有材料、需要沿用完整红灰版式的中国电信方案。提供客户背景、目标架构、实施阶段与下一步；若只需蓝色标识体系，可选「中国电信 · 品牌视觉」。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "政企数字化建设方案",
+        "SUBTITLE": "现状、目标架构与实施路径",
+        "PAGE_TITLE": "建议分三阶段推进"
+      }
+    },
+    "中汽研": {
+      "name": "中汽研 · 认证与评测汇报",
+      "intro": "以深蓝封面、浅色正文和方形章节号组成成套版式，含封面、目录、章节、正文和结束页。",
+      "useCase": "产品认证、评测汇报、技术交流",
+      "guide": "提供标准依据、测试条件、结果与证据图表。选择这套可同时继承品牌与页型；需要自由安排版式时可选「中汽研 · 品牌视觉」。",
+      "installVerified": true,
+      "previewSample": {
+        "TITLE": "汽车产品认证与评测",
+        "SUBTITLE": "评测范围、测试结果与建议",
+        "PAGE_TITLE": "本轮测试结果概览"
+      }
+    }
+  },
+  "brand": {
+    "accenture": {
+      "name": "埃森哲",
+      "intro": "紫色强调搭配黑色和冷白，适合清晰标示转型主题、项目阶段与交付重点。",
+      "useCase": "数字化转型、技术服务、交付提案",
+      "guide": "优先用紫色标记关键主题和阶段，路线图和方案页可以按实际内容另行安排。",
+      "installVerified": true
+    },
+    "alibaba": {
+      "name": "阿里巴巴",
+      "intro": "标志橙配黑色字与暖浅色底，适合突出商家工具、交易流程与平台收益。",
+      "useCase": "电商平台、商家运营、阿里云生态",
+      "guide": "把橙色留给关键节点或收益数据。建议提供平台架构、商家旅程或活动指标。",
+      "installVerified": true
+    },
+    "anthropic": {
+      "name": "Anthropic / Claude",
+      "intro": "珊瑚色与炭黑相配，结合 Claude 标识规范，适合文字、示例和技术演示并置。",
+      "useCase": "AI 研究、开发者分享、模型产品介绍",
+      "guide": "准备可复现的示例、模型对比或参考出处，让珊瑚色只承担关键强调。",
+      "installVerified": true
+    },
+    "aws": {
+      "name": "AWS 亚马逊云科技",
+      "intro": "橙色搭配深蓝和冷灰，便于区分云服务组件、关键路径和迁移阶段。",
+      "useCase": "云架构、上云迁移、架构评审",
+      "guide": "提供服务清单、拓扑关系和迁移批次。橙色可用于主路径，其他层次用中性色组织。",
+      "installVerified": true
+    },
+    "bain": {
+      "name": "贝恩",
+      "intro": "猩红、深红与白灰配合，适合把经营改善、业绩结果和关键值放在主视线。",
+      "useCase": "绩效改善、业绩报告、执行计划",
+      "guide": "给出结果、基线与目标；把红色留给最重要的结果或偏差，保留数据阅读空间。",
+      "installVerified": true
+    },
+    "bcg": {
+      "name": "BCG 波士顿咨询",
+      "intro": "森林绿与暖浅色构成克制的分析底色，可统一增长、竞争和转型类材料的视觉。",
+      "useCase": "增长战略、竞争分析、转型方案",
+      "guide": "以绿强调结论、关键分组或优先级。提供市场证据和分支判断，让页面分区跟随你的分析。",
+      "installVerified": true
+    },
+    "deloitte": {
+      "name": "德勤",
+      "intro": "黄绿与黑色形成明确对比，浅色正文可承载审计、风险和治理证据。",
+      "useCase": "审计、风险评估、税务、合规",
+      "guide": "适合用黄绿标记关键项或章节；如果表格已有红黄绿风险编码，提交时注明既有色义。",
+      "installVerified": true
+    },
+    "google": {
+      "name": "Google 谷歌",
+      "intro": "以蓝为主，搭配绿、黄、红等产品色，适合用颜色组织模块和演示步骤。",
+      "useCase": "开发者大会、产品生态、技术培训",
+      "guide": "让颜色分别代表明确产品或板块。上传界面截图、示例和演示顺序，保持正文留白。",
+      "installVerified": true
+    },
+    "huawei": {
+      "name": "华为",
+      "intro": "用克制红色配近黑和灰阶，适合政企 ICT 方案、产品能力或伙伴生态材料。",
+      "useCase": "ICT 方案、产品汇报、伙伴生态",
+      "guide": "可将红色用于核心能力和章节提示。提供拓扑、组件关系与产品方案的正式称谓。",
+      "installVerified": true
+    },
+    "ibm": {
+      "name": "IBM",
+      "intro": "采用 Carbon 蓝与有层次的灰阶，适合展示技术架构、企业咨询和平台方案。",
+      "useCase": "混合云、企业 AI、技术咨询",
+      "guide": "将深浅蓝用于层级和选中状态，表格与背景使用灰阶。最好同时提供系统示意及术语表。",
+      "installVerified": true
+    },
+    "jpmorgan": {
+      "name": "摩根大通",
+      "intro": "企业蓝与深蓝搭配冷白，适合把金融数据、注释和风险说明放在稳定的阅读框架里。",
+      "useCase": "金融研究、银行业务、市场简报",
+      "guide": "保留数据期间、币种和口径。重要结论用蓝强调，合规声明和风险说明置于可读位置。",
+      "installVerified": true
+    },
+    "mckinsey": {
+      "name": "麦肯锡",
+      "intro": "深海军蓝为底色基调，电光蓝用于重点，适合冷静的高管与战略材料。",
+      "useCase": "战略汇报、业务诊断、高管沟通",
+      "guide": "如果还需要结论先行、编号图表等内容写法，可以在需求中说明咨询报告的论证结构。",
+      "installVerified": true
+    },
+    "microsoft": {
+      "name": "Microsoft 微软",
+      "intro": "将 Azure 蓝与橙红、绿、黄产品色配合中性灰，便于区分产品线和业务板块。",
+      "useCase": "Azure、Microsoft 365、企业 IT",
+      "guide": "先确认各场景对应哪个产品或服务。让产品色承担分类，报告背景保持中性。",
+      "installVerified": true
+    },
+    "nvidia": {
+      "name": "NVIDIA 英伟达",
+      "intro": "标志绿与近黑形成鲜明反差，浅色正文也可用。适合强调 GPU、算力和性能数据。",
+      "useCase": "AI 基础设施、GPU 架构、数据中心",
+      "guide": "标明设备、测试条件和基线；用绿色指向主结果或关键架构节点。",
+      "installVerified": true
+    },
+    "pwc": {
+      "name": "PwC 普华永道",
+      "intro": "深橙为主，搭配琥珀、玫粉与暖中性色，适合财务和专业服务材料的分组强调。",
+      "useCase": "鉴证、税务、专业咨询",
+      "guide": "把暖色用于章节或关键提示。提交分析表格时保留行列定义，避免用色遮盖数值关系。",
+      "installVerified": true
+    },
+    "tencent": {
+      "name": "腾讯",
+      "intro": "中深蓝与浅色灰白搭配，适合云平台、行业能力和生态伙伴等并列主题。",
+      "useCase": "腾讯云、生态合作、平台介绍",
+      "guide": "提供业务模块和案例出处。用同一套蓝色层级关联不同模块，版式按内容自行编排。",
+      "installVerified": true
+    },
+    "xiaomi": {
+      "name": "小米",
+      "intro": "以亮橙搭配清洁白底和近黑文字，适合产品大图、核心参数和生态展示。",
+      "useCase": "消费科技、新品发布、零售培训",
+      "guide": "提供高清产品图和参数对照，适合用橙色突出一个卖点或重要数字。",
+      "installVerified": true
+    },
+    "zcare-rescue": {
+      "name": "子鹊救援 Z-CARE",
+      "intro": "深海军蓝搭配高亮黄绿与安全橙，面向水域应急培训和救援队材料。",
+      "useCase": "水域救援训练、队内技术资料、公众科普",
+      "guide": "提交经过审核的训练目标、流程和安全提示。用亮色做动作或风险提示，便于快速辨认。",
+      "installVerified": true
+    },
+    "中国电信": {
+      "name": "中国电信 · 品牌视觉",
+      "intro": "使用蓝色标识、白底和浅灰内容区，统一政企或企业项目的色彩、字体与识别元素。",
+      "useCase": "数字基础设施、政企解决方案、企业汇报",
+      "guide": "适合自己决定页面结构时使用。若想沿用红灰页眉及现成页型，选择「中国电信 · 政企数字化方案」。",
+      "installVerified": true
+    },
+    "中国电建": {
+      "name": "中国电建",
+      "intro": "标识蓝与品红作识别色，白灰底留给工程图、指标和项目资料。",
+      "useCase": "工程进展、技术方案、商务交流",
+      "guide": "提供工程名称、现场照片与进度口径。重要参数可以用蓝色强调，品红用于少量识别点。",
+      "installVerified": true
+    },
+    "中汽研": {
+      "name": "中汽研 · 品牌视觉",
+      "intro": "采用深蓝、白与浅灰的工程视觉，适合用不同页型表达认证、评测或技术成果。",
+      "useCase": "汽车认证、评测研究、来访交流",
+      "guide": "需要自由规划页型时用这一项。若希望同时继承封面、章节、正文等页型，可选「中汽研 · 认证与评测汇报」。",
+      "installVerified": true
+    }
+  },
+  "pageTypes": {
+    "title_slide": "标题页",
+    "title_content": "标题与正文",
+    "section_header": "章节标题",
+    "section_divider": "章节分隔",
+    "two_content": "双栏内容",
+    "comparison": "并列对比",
+    "title_only": "仅标题",
+    "blank": "空白",
+    "content_caption": "内容与说明",
+    "picture_caption": "图片与说明",
+    "hero_statement": "主张大字页",
+    "editorial_split": "图文分栏",
+    "three_card": "三张卡片",
+    "kpi_dashboard": "指标看板",
+    "process_timeline": "流程时间线",
+    "data_story": "数据叙事",
+    "title_picture": "标题与图片",
+    "two_picture_caption": "双图与说明",
+    "screenshot_focus": "截图焦点",
+    "chart_insight": "图表洞察",
+    "table_summary": "表格摘要",
+    "kpi_grid": "指标网格",
+    "stacked_split": "上下分区",
+    "cover": "封面",
+    "statement": "主张页",
+    "two_column": "双栏",
+    "three_row": "三行分区",
+    "image_center": "居中图片",
+    "image_full": "满幅图片",
+    "ending": "结束页",
+    "agenda": "议程",
+    "three_block": "三块内容",
+    "kpi_row": "指标横排",
+    "matrix_2x2": "四象限",
+    "appendix": "附录",
+    "closing": "结束页",
+    "numbered_list": "编号清单",
+    "image_top_text": "上图下文",
+    "two_block": "双块内容",
+    "step_flow": "步骤流程",
+    "two_card_stack": "双卡叠放",
+    "image_full_caption": "满幅图片与图注",
+    "quote": "引语",
+    "hero_full": "满幅封面",
+    "hero_side_scrim": "侧边蒙层封面",
+    "split_bleed": "分栏满幅",
+    "split_bleed_reverse": "反向分栏满幅",
+    "chapter_full": "满幅章节",
+    "quote_over_image": "压图引语",
+    "triptych": "三图拼排",
+    "image_grid_four": "四图网格",
+    "full_statement": "满幅陈述",
+    "closing_full": "满幅结束页",
+    "toc": "目录",
+    "chapter": "章节页",
+    "content": "正文页"
+  }
+}

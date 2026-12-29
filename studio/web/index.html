@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPT Studio</title>
+<link rel="stylesheet" href="/static/styles/base.css">
+<link rel="stylesheet" href="/static/styles/layout.css">
+<link rel="stylesheet" href="/static/styles/studio.css">
+<link rel="stylesheet" href="/static/styles/components.css">
+<link rel="stylesheet" href="/static/styles/templates.css">
+<link rel="stylesheet" href="/static/styles/production.css">
+<link rel="stylesheet" href="/static/styles/editor.css">
+<link rel="stylesheet" href="/static/styles/tasks.css">
+<link rel="stylesheet" href="/static/styles/admin.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="icon-circle-help" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9.25"/>
+      <path d="M9.5 9a2.65 2.65 0 0 1 5.16.9c0 1.8-2.66 2.07-2.66 3.65M12 17h.01"/>
+    </g>
+  </symbol>
+</svg>
+<input type="file" id="file" multiple hidden>
+<div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <path d="M4 16 27 4v8l-15 8v10l15-8v9L4 43Z" fill="currentColor"/>
+      <path d="M27 4 44 13v27l-17-9v-9l9 4.8v-9.6L27 12Z" fill="#6b49eb"/>
+    </svg>
+    <b>PPT Studio</b>
+  </div>
+  <nav aria-label="主导航">
+    <button class="nav-item active" type="button" data-view="home">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      新建创作
+    </button>
+    <button class="nav-item" data-view="tasks" type="button"><svg viewBox="0 0 24 24" fill="none">
+      <path d="M6 4h12v16H6zM9 9h6m-6 4h6" stroke="currentColor" stroke-width="2"/></svg>我的任务</button>
+    <button class="nav-item" type="button" data-view="templates">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="2"/></svg>
+      模板广场
+    </button>
+    <button class="nav-item" type="button" data-view="works">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      我的作品
+    </button>
+    <button class="nav-item" type="button" data-view="admin" id="nav-admin" hidden>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12.2 11.2 14l3.5-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      管理后台
+    </button>
+  </nav>
+  <div class="sidebar-conversations">
+    <div class="recent recent-live" id="recent-live" role="group" aria-label="进行中的对话" hidden></div>
+    <div id="recent-history">
+      <div class="side-label" id="recent-label">最近对话</div>
+      <div class="recent" id="recent" role="group" aria-labelledby="recent-label">正在读取对话…</div>
+    </div>
+  </div>
+  <div class="side-foot">Studio v2<span id="studio-build"></span></div>
+</aside>
+
+<main>
+  <header class="top">
+    <div class="top-left">
+      <button class="mobile-nav-btn btn" type="button" id="mobile-nav-toggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+      <div class="crumbs"><span>工作空间</span><i>/</i><b id="crumb">创作台</b></div>
+    </div>
+    <div class="top-actions">
+      <div class="user-bar" id="user-bar" hidden>
+        <span class="user-quota" id="user-quota" hidden></span>
+        <span class="user-badge" id="user-badge"></span>
+        <button class="btn user-logout" type="button" id="logout-button">退出</button>
+      </div>
+      <button class="guide btn" type="button" id="help-button">帮助</button>
+    </div>
+  </header>
+  <div id="drain-banner" class="drain-banner" role="status" hidden></div>
+  <div id="storage-note" role="status" hidden>任务存储暂不可用。当前工作区为只读。</div>
+
+  <div class="stage">
+    <!-- 创作台 -->
+    <section class="home" id="view-home">
+      <div class="home-inner">
+        <header class="home-header">
+          <div class="home-header-copy">
+            <span class="home-eyebrow">PPT Studio 创作台</span>
+            <h1>一站式 PPT 创作</h1>
+            <p class="sub">描述主题与受众，或直接拖入文档、旧稿与网页，生成原生可编辑 PPTX。</p>
+          </div>
+          <div class="home-header-actions">
+            <button class="btn home-guide-btn" type="button" id="open-create-guide" aria-haspopup="dialog" aria-controls="create-guide-dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-circle-help"/></svg>
+              <span>搭配指南</span>
+            </button>
+            <button class="btn" type="button" id="continue-creation" hidden>
+              <span class="home-conversation-icon" aria-hidden="true">
+                <svg class="conversation-icon-active" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2ZM8 9h8m-8 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="conversation-icon-history" viewBox="0 0 24 24" fill="none" focusable="false"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 5v7h7m2-4v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span id="continue-creation-label">继续制作对话</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="home-guide-banner" id="home-guide-banner" role="note" aria-label="创作搭配建议">
+          <span class="guide-banner-badge">新手建议</span>
+          <p class="guide-banner-text">普通 16:9 汇报<strong>不用选模板</strong>，直接写需求或挑「视觉风格」最快；要改画幅、套专业打法或品牌时，再点「选模板」叠加。</p>
+          <div class="guide-banner-actions">
+            <button type="button" class="guide-banner-link" id="home-guide-more">查看指南</button>
+            <button type="button" class="guide-banner-dismiss" id="home-guide-dismiss">不再提示</button>
+          </div>
+        </div>
+
+        <dialog class="profile-help-panel create-guide-dialog" id="create-guide-dialog" aria-labelledby="create-guide-title">
+          <div class="profile-help-head">
+            <div>
+              <h2 id="create-guide-title">创作搭配指南</h2>
+              <p class="create-guide-lead">默认无需选模板即可快速成稿；需要更强的画幅、逻辑或品牌约束时，可跨类叠加。</p>
+            </div>
+            <button type="button" class="profile-help-close" id="create-guide-close" aria-label="关闭搭配指南" autofocus>✕</button>
+          </div>
+          <div class="create-guide-grid">
+            <div class="profile-help-item is-active">
+              <div class="profile-help-item-head">
+                <strong>直接开写（默认）</strong>
+                <span class="profile-help-tag">16:9 · 最快</span>
+              </div>
+              <p>不选任何模板，直接输入主题或上传资料，再按喜好挑一个「视觉风格」。系统自动匹配版式并快速成稿。</p>
+              <small>适合：80% 日常 16:9 汇报、周报、分享与快速出稿。</small>
+            </div>
+            <div class="profile-help-item">
+              <div class="profile-help-item-head">
+                <strong>加「内容打法」</strong>
+                <span class="profile-help-tag">定逻辑 · 不锁画幅</span>
+              </div>
+              <p>只约束大纲套路、观点型标题和证据写法（如方案汇报、客户提案、实操培训、产品介绍），不限制页面版式，可单独使用。</p>
+              <small>适合：想让内容更专业、有条理，而非泛泛列要点。</small>
+            </div>
+            <div class="profile-help-item">
+              <div class="profile-help-item-head">
+                <strong>加「页面版式 / 设计 Skill」</strong>
+                <span class="profile-help-tag">定画幅 / 定品牌</span>
+              </div>
+              <p>做小红书 3:4、竖屏 9:16、1:1 方图、4:3 投影或带页眉页脚的报告时选「页面版式」；套品牌主色选「设计 Skill」；沿用固定母版选「成套方案」。</p>
+              <small>适合：非 16:9 画幅、正式评审报告或指定品牌视觉。</small>
+            </div>
+          </div>
+          <div class="create-guide-rules">
+            <strong>叠加规则（每类最多 1 项，留空则由 AI 自动安排）</strong>
+            <p>页面骨架：<code>页面版式</code> &gt; <code>成套方案</code> &gt; 自由排版 ｜ 品牌配色：<code>设计 Skill</code> &gt; <code>成套方案</code> &gt; <code>视觉风格</code> ｜ 论证逻辑：由 <code>内容打法</code> 主导。</p>
+          </div>
+          <div class="create-guide-foot">
+            <button type="button" class="btn" id="create-guide-goto-templates">去模板广场拼装</button>
+            <button type="button" class="btn primary" id="create-guide-done">知道了</button>
+          </div>
+        </dialog>
+
+        <div class="home-workspace">
+          <div class="home-create">
+            <div class="composer" id="composer">
+              <div class="composer-drop-hint" aria-hidden="true">松开鼠标，立即附加参考资料</div>
+              <div class="composer-top">
+                <div class="tabs" role="group" aria-label="创作模式">
+                  <button type="button" class="tab on" data-mode="dialog" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M7.7 16.3l-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    新建演示
+                  </button>
+                  <button type="button" class="tab" data-mode="edit" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m4 20 4-1 10-10-3-3L5 16l-1 4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                    编辑原稿
+                  </button>
+                  <button type="button" class="tab" data-mode="extract" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><rect x="13" y="4" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><rect x="4" y="13" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.9"/><path d="M16.5 13.5v6m-3-3h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    提取模板
+                  </button>
+                </div>
+                <button type="button" id="mode-rule">正在读取素材规则…</button>
+              </div>
+
+              <div class="composer-body">
+                <div class="prompt-block">
+                  <label class="sr-only" for="prompt">制作需求</label>
+                  <textarea id="prompt" aria-describedby="mode-rule" placeholder="描述你要做的 PPT，例如主题、受众、核心观点和页数要求…（支持拖入文件，⌘+Enter 快速发送）"></textarea>
+                </div>
+                <div id="attachments" class="composer-attachments"></div>
+                <div id="selection-guide" class="selection-guide" role="status" aria-live="polite" hidden></div>
+                <fieldset class="profile-picker" id="profile-picker" hidden>
+                  <legend>制作方式</legend>
+                  <div class="profile-options">
+                    <div class="profile-option-wrap">
+                      <label class="profile-option">
+                        <input type="radio" name="production-profile" value="quick" aria-labelledby="profile-quick-name" aria-describedby="profile-quick-help">
+                        <span><strong id="profile-quick-name">快速制作</strong><small id="profile-quick-help">直接生成 PPTX</small></span>
+                      </label>
+                      <button type="button" class="profile-help-btn help-icon-button" data-profile-help="quick" aria-label="了解快速制作" aria-haspopup="dialog" aria-expanded="false" aria-controls="profile-help-panel" title="了解快速制作">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-circle-help"/></svg>
+                      </button>
+                    </div>
+                    <div class="profile-option-wrap">
+                      <label class="profile-option">
+                        <input type="radio" name="production-profile" value="standard" aria-labelledby="profile-standard-name" aria-describedby="profile-standard-help">
+                        <span><strong id="profile-standard-name">深度制作</strong><small id="profile-standard-help">确认目标和方案后生成</small></span>
+                      </label>
+                      <button type="button" class="profile-help-btn help-icon-button" data-profile-help="standard" aria-label="了解深度制作" aria-haspopup="dialog" aria-expanded="false" aria-controls="profile-help-panel" title="了解深度制作">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-circle-help"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </fieldset>
+                <dialog class="profile-help-panel" id="profile-help-panel" aria-labelledby="profile-help-title">
+                  <div class="profile-help-head">
+                    <h2 id="profile-help-title">制作方式说明</h2>
+                    <button type="button" class="profile-help-close" id="profile-help-close" aria-label="关闭说明" autofocus>✕</button>
+                  </div>
+                  <div class="profile-help-grid">
+                    <div class="profile-help-item" data-help-item="quick">
+                      <div class="profile-help-item-head">
+                        <strong>快速制作</strong>
+                        <span class="profile-help-tag">一步直出</span>
+                      </div>
+                      <p>跳过对话确认，AI 直接根据你的需求、上传资料与已选模板/风格自动规划并生成可编辑 PPTX，可在进度页实时预览每页出稿。</p>
+                      <small>适合：需求已明确、有现成文档/旧稿、想最快拿到成稿。</small>
+                    </div>
+                    <div class="profile-help-item" data-help-item="standard">
+                      <div class="profile-help-item-head">
+                        <strong>深度制作</strong>
+                        <span class="profile-help-tag">先规划再生成</span>
+                      </div>
+                      <p>先进入两阶段策划对话：① 对齐受众、沟通目的与核心观点；② 提供 2–3 套配色视觉方向和逐页大纲供挑选修改，确认后再生成，且支持后续多轮精修。</p>
+                      <small>适合：重要汇报、决策稿、或需要精细把控每页大纲与风格的场景。</small>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+
+              <div class="row">
+                <button type="button" class="chip" id="chip-upload">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  上传资料
+                </button>
+                <button type="button" class="chip" id="chip-url" aria-expanded="false" aria-controls="url-bar">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1.5-1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  网页链接
+                </button>
+                <button type="button" class="chip" id="chip-style" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><circle cx="8.5" cy="10" r="1.2" fill="currentColor"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="10" r="1.2" fill="currentColor"/><path d="M14.5 15.5a2 2 0 1 1 2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span id="chip-style-label">视觉风格</span>
+                </button>
+                <button type="button" class="chip" id="chip-templates">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/><rect x="14" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/><rect x="14" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.9"/></svg>
+                  <span id="chip-templates-label">选模板</span>
+                </button>
+                <button type="button" class="chip" id="chip-params" aria-expanded="false" aria-controls="params">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="15" cy="12" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg>
+                  制作参数
+                </button>
+                <button type="button" class="send" id="send" title="发送需求">
+                  <span id="send-label">发送需求</span>
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="url-bar" class="url-bar" hidden>
+              <input id="url-input" type="url" aria-label="网页来源链接" placeholder="粘贴网页链接（https://...），按回车添加为参考资料">
+              <button type="button" class="btn primary" id="url-add">添加</button>
+            </div>
+            <div class="quota-notice" id="home-quota" hidden>
+              <span role="status"></span><button class="btn" type="button">切换模型</button>
+            </div>
+            <div id="params" hidden>
+              <div class="ppanel">
+                <label>制作模型<select id="pp-model">
+                  <option value="kimi">Kimi K3.1 Pro</option>
+                  <option value="deepseek">DeepSeek V4 Pro</option>
+                  <option value="deepseek-flash">DeepSeek Flash</option>
+                </select></label>
+                <label>画布比例<select id="pp-ratio">
+                  <option value="ppt169">PPT 16:9</option>
+                  <option value="ppt43">PPT 4:3</option>
+                  <option value="story">竖版 9:16</option>
+                  <option value="xiaohongshu">小红书 3:4</option>
+                  <option value="moments">方图 1:1</option>
+                  <option value="wechat">公众号头图 2.35:1</option>
+                  <option value="banner">横幅 16:9</option>
+                  <option value="a4">A4 1:1.41</option>
+                </select><small class="pp-lock-hint" id="pp-ratio-lock" hidden></small></label>
+                <label>目标页数<input id="pp-pages" type="number" min="1" max="60" placeholder="自动"></label>
+                <label>阅读密度<select id="pp-purpose">
+                  <option value="balanced">均衡 · 商务</option>
+                  <option value="presentation">演示型 · 远看</option>
+                  <option value="text">文字型 · 近读</option>
+                </select></label>
+                <label>内容结构<select id="pp-narrative">
+                  <option value="auto">AI 自动判断</option>
+                  <option value="pyramid">金字塔 · 结论先行</option>
+                  <option value="narrative">叙事 · 故事弧</option>
+                  <option value="instructional">教学 · 循序渐进</option>
+                  <option value="showcase">展示 · 视觉领衔</option>
+                  <option value="briefing">简报 · 速览完整</option>
+                </select></label>
+                <label>生成方式<select id="pp-authoring">
+                  <option value="universal">参数化排版</option>
+                  <option value="freeform">自由绘制</option>
+                </select><small class="pp-lock-hint" id="pp-authoring-lock" hidden></small></label>
+                <label>图标风格<select id="pp-icons">
+                  <option value="auto">AI 自动匹配</option>
+                  <option value="tabler-outline">现代线框</option>
+                  <option value="phosphor-duotone">双色图标</option>
+                  <option value="chunk-filled">几何实心</option>
+                  <option value="tabler-filled">圆润实心</option>
+                  <option value="emoji">Emoji 表情</option>
+                  <option value="none">不使用图标</option>
+                </select></label>
+                <label>旁白音色<select id="pp-voice" disabled>
+                  <option value="auto">AI 自动选音色</option>
+                  <option value="zh-CN-XiaoxiaoNeural">晓晓 · 亲和女声</option>
+                  <option value="zh-CN-YunjianNeural">云健 · 沉稳男声</option>
+                  <option value="zh-CN-YunxiNeural">云希 · 清晰男声</option>
+                  <option value="zh-CN-YunyangNeural">云扬 · 播音男声</option>
+                </select></label>
+              </div>
+            </div>
+          </div>
+
+          <aside class="source-preview" id="source-preview" aria-labelledby="source-preview-title" hidden>
+            <header class="source-preview-head">
+              <div>
+                <h2 id="source-preview-title">原稿预览</h2>
+                <p class="source-preview-name" id="source-preview-name"></p>
+              </div>
+              <button type="button" class="btn" id="source-preview-close">收起</button>
+            </header>
+            <div class="source-preview-body">
+              <div class="source-preview-stage">
+                <p id="source-preview-status" role="status"></p>
+                <img id="source-preview-slide" alt="" hidden>
+              </div>
+              <button type="button" class="btn" id="source-preview-retry" hidden>重试预览</button>
+              <div class="source-preview-controls" id="source-preview-controls" hidden>
+                <button type="button" class="btn" id="source-preview-prev">上一页</button>
+                <output id="source-preview-count" aria-label="原稿页码"></output>
+                <button type="button" class="btn" id="source-preview-next">下一页</button>
+                <button type="button" class="btn" id="source-preview-enlarge" aria-haspopup="dialog">放大</button>
+              </div>
+              <div class="work-preview-thumbstrip" id="source-preview-thumbs" role="group" aria-label="原稿缩略图" hidden></div>
+            </div>
+          </aside>
+
+          <div class="home-tools">
+            <section id="cap-strip" class="cap-card" aria-labelledby="cap-heading">
+              <div class="cap-card-label">
+                <span id="cap-heading">能力增强</span>
+                <button type="button" class="cap-help-trigger help-icon-button" id="cap-help-trigger" popovertarget="cap-help-panel" aria-label="查看能力增强说明">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-circle-help"/></svg>
+                </button>
+              </div>
+              <div class="cap-strip">
+                <button type="button" class="cap-pill" data-cap="ai" aria-pressed="false" aria-describedby="cap-desc-ai"><i class="dot-mark"></i>AI 配图</button>
+                <button type="button" class="cap-pill" data-cap="web" aria-pressed="true" aria-describedby="cap-desc-web"><i class="dot-mark"></i>网络搜图</button>
+                <button type="button" class="cap-pill" data-cap="speakerNotes" aria-pressed="true" aria-describedby="cap-desc-notes"><i class="dot-mark"></i>演讲备注</button>
+                <button type="button" class="cap-pill" data-cap="nativeCharts" aria-pressed="true" aria-describedby="cap-desc-charts"><i class="dot-mark"></i>原生图表</button>
+                <button type="button" class="cap-pill" data-cap="visualReview" aria-pressed="false" aria-describedby="cap-desc-review"><i class="dot-mark"></i>视觉巡检</button>
+                <button type="button" class="cap-pill" id="cap-anim" aria-pressed="true" aria-describedby="cap-desc-animation"><i class="dot-mark"></i><span>动画：柔和淡入</span></button>
+                <button type="button" class="cap-pill" data-cap="narrationAudio" aria-pressed="false" aria-describedby="cap-desc-voice"><i class="dot-mark"></i>AI 旁白</button>
+              </div>
+              <div class="cap-help-panel" id="cap-help-panel" popover role="region" aria-labelledby="cap-help-title">
+                <div class="cap-help-head">
+                  <h2 id="cap-help-title">能力增强说明</h2>
+                  <button type="button" class="cap-help-close" popovertarget="cap-help-panel" popovertargetaction="hide" aria-label="关闭能力增强说明">✕</button>
+                </div>
+                <dl>
+                  <div><dt>AI 配图</dt><dd id="cap-desc-ai">按页面内容生成需要的主视觉或插画。</dd></div>
+                  <div><dt>网络搜图</dt><dd id="cap-desc-web">从图库寻找适合页面的照片或素材。</dd></div>
+                  <div><dt>演讲备注</dt><dd id="cap-desc-notes">为每页写演讲稿，放在 PPT 的备注区。</dd></div>
+                  <div><dt>原生图表</dt><dd id="cap-desc-charts">将适合的图表和表格导出为 PowerPoint 可编辑对象。</dd></div>
+                  <div><dt>视觉巡检</dt><dd id="cap-desc-review">导出前逐页检查文字溢出、遮挡和错位。</dd></div>
+                  <div><dt>动画</dt><dd id="cap-desc-animation">点击切换柔和淡入、自动递进、逐页定制或无动画。</dd></div>
+                  <div><dt>AI 旁白</dt><dd id="cap-desc-voice">把逐页演讲稿转成语音，嵌入 PPTX。</dd></div>
+                </dl>
+              </div>
+              <div class="cap-tooltip" id="cap-tooltip" popover="manual" aria-hidden="true">
+                <span></span><small hidden></small>
+              </div>
+            </section>
+
+            <section aria-labelledby="quick-heading">
+              <div class="home-section-head">
+                <h2 id="quick-heading">素材快捷入口</h2>
+                <span class="home-section-tip">按手头材料一键切换对应制作流程</span>
+              </div>
+              <div class="quick">
+                <button type="button" data-quick="doc">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  <span class="q-copy"><strong>文档转 PPT</strong><small>Word / PDF / 网页直出演示</small></span>
+                </button>
+                <button type="button" data-quick="image">
+                  <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="10" r="1.5" stroke="currentColor" stroke-width="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                  <span class="q-copy"><strong>图片转 PPT</strong><small>截图或设计稿还原为可编辑</small></span>
+                </button>
+                <button type="button" data-quick="beautify">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.2 5.6L20 11l-5.8 2.4L12 19l-2.2-5.6L4 11l5.8-2.4L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                  <span class="q-copy"><strong>旧稿美化</strong><small>保留原文结构，全面升级视觉</small></span>
+                </button>
+              </div>
+            </section>
+
+            <div class="starter-wrap">
+              <div class="starter-bar" aria-label="灵感示例">
+                <span class="starter-label">试试这样说：</span>
+                <button type="button" class="starter-chip" data-starter-style="consulting-decision" data-starter-reason="按结论先行、备选方案对比与风险建议组织内容" data-starter="帮我做一份 10 页项目推进方案汇报，面向部门负责人，说明当前背景、两种备选方案的利弊对比、推荐做法与下一步落地排期。">项目方案汇报</button>
+                <button type="button" class="starter-chip" data-starter-style="solution-proposal" data-starter-reason="从客户现状与目标自然过渡到方案架构、交付节奏与合作建议" data-starter="帮我做一份 8 页客户解决方案介绍，先梳理客户当前痛点与目标，再说明方案思路、实施步骤、预期收益与合作建议。">客户提案介绍</button>
+                <button type="button" class="starter-chip" data-starter-style="workshop-teaching" data-starter-reason="自带示范讲解、实操练习与上手自查节奏" data-starter="帮我做一份 8 页新工具实操培训 PPT，面向团队同事，涵盖核心操作演示、常见误区提醒、上手练习步骤与课后自查清单。">内部培训教程</button>
+                <button type="button" class="starter-chip" data-starter-style="product-launch" data-starter-reason="先亮使用痛点，再用对比画面证明功能价值与上手指引" data-starter="帮我做一份 8 页新功能上线介绍 PPT，面向内部团队与用户，从高频使用痛点切入，展示核心亮点、使用前后对比与上手指引。">产品功能介绍</button>
+              </div>
+              <div id="starter-suggestion" class="starter-suggestion" role="status" aria-live="polite" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="creation" id="view-conversation" hidden>
+      <div class="creation-header">
+        <div><h2>制作对话</h2><div id="creation-settings" class="thread-settings"></div></div>
+        <button type="button" class="btn" id="creation-drawer-toggle" aria-controls="creation-drawer" aria-expanded="false" hidden>查看制作</button>
+      </div>
+      <section class="process-panel" aria-label="本轮进展">
+        <ol class="process-steps" aria-label="制作阶段">
+          <li><span class="process-step-track" aria-hidden="true"></span><span class="process-step-label">制作目标</span></li>
+          <li><span class="process-step-track" aria-hidden="true"></span><span class="process-step-label">逐页方案</span></li>
+          <li><span class="process-step-track" aria-hidden="true"></span><span class="process-step-label">制作与交付</span></li>
+        </ol>
+        <div class="process-line"><strong id="process-title" role="status"></strong><span id="process-time"></span></div>
+        <div id="process-detail"></div>
+        <div id="process-live-trail" class="process-live-trail" hidden>
+          <ol class="plt-steps" aria-label="当前阶段细分进度">
+            <li class="plt-step"><span class="plt-dot" aria-hidden="true">1</span><span class="plt-label"></span></li>
+            <li class="plt-step"><span class="plt-dot" aria-hidden="true">2</span><span class="plt-label"></span></li>
+            <li class="plt-step"><span class="plt-dot" aria-hidden="true">3</span><span class="plt-label"></span></li>
+            <li class="plt-step"><span class="plt-dot" aria-hidden="true">4</span><span class="plt-label"></span></li>
+          </ol>
+          <span class="plt-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div class="quota-notice" id="conversation-quota" hidden>
+          <span role="status"></span><button class="btn" type="button">切换模型</button>
+        </div>
+      </section>
+      <div class="creation-grid">
+        <div class="thread">
+          <div class="thread-messages">
+            <div id="creation-turns" aria-live="polite"></div>
+            <div id="creation-research" hidden></div>
+            <div id="creation-live-thinking" class="thread-turn agent-turn thread-thinking" hidden>
+              <small>
+                <span class="thinking-avatar-wrap"></span>
+                <span>PPT Studio</span>
+                <span class="turn-role-tag is-live"></span>
+              </small>
+              <div class="thinking-card">
+                <div class="thinking-lead">
+                  <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="thinking-line" role="status"></span>
+                </div>
+                <div class="thinking-goal-grid" aria-hidden="true">
+                  <div class="tg-cell"><span>受众</span><u></u></div>
+                  <div class="tg-cell"><span>沟通目的</span><u></u></div>
+                  <div class="tg-cell"><span>核心观点</span><u></u></div>
+                  <div class="tg-cell"><span>演示场景</span><u></u></div>
+                </div>
+                <div class="thinking-blueprint" aria-hidden="true">
+                  <div class="tb-swatches">
+                    <span class="tb-dir is-active"><i></i><i></i><i></i></span>
+                    <span class="tb-dir"><i></i><i></i><i></i></span>
+                    <span class="tb-dir"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="tb-rows">
+                    <span class="tb-row"><b>01</b><u></u></span>
+                    <span class="tb-row"><b>02</b><u></u></span>
+                    <span class="tb-row"><b>03</b><u></u></span>
+                  </div>
+                </div>
+                <div class="thinking-foot">
+                  <span>等待时可补充要求或调整资料</span>
+                  <button type="button" class="thinking-act" data-focus-composer>补充要求</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="proposal-card" class="proposal-card" hidden></div>
+          <div class="thread-answer">
+            <p id="creation-reply" role="status"></p>
+            <button type="button" id="creation-start" class="btn primary" hidden>确认方案并开始制作</button>
+          </div>
+          <form id="creation-composer" class="thread-composer">
+            <div id="creation-materials" class="atags conversation-materials" role="group" aria-label="对话资料" hidden></div>
+            <div class="material-feedback">
+              <p id="creation-material-status" role="status"></p>
+              <button type="button" id="creation-material-retry" class="btn" hidden>重试上传</button>
+              <button type="button" id="creation-material-stop" class="btn" hidden>停止制作并继续</button>
+              <button type="button" id="creation-material-unschedule" class="btn" hidden>撤回安排</button>
+            </div>
+            <div class="thread-composer-line">
+              <button type="button" id="creation-material-add" class="btn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span>添加资料</span>
+              </button>
+              <input type="file" id="creation-material-file" hidden>
+              <textarea id="creation-input" aria-label="发送给 PPT Studio" placeholder="告诉 PPT Studio 你想怎么做…"></textarea>
+              <button type="submit" id="creation-send" class="btn">发送</button>
+            </div>
+          </form>
+        </div>
+        <aside class="creation-preview" id="creation-drawer" aria-label="PPT 制作进度和预览" hidden>
+          <div class="preview-top">
+            <div class="preview-heading"><h3>制作预览</h3><span id="creation-stage" role="status"></span></div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span id="creation-progress-pct" class="production-pct" hidden></span>
+              <button type="button" class="btn" id="creation-drawer-close">收起</button>
+            </div>
+          </div>
+          <div class="creation-preview-scroll">
+            <ol id="creation-milestones" class="studio-milestones" aria-label="出稿阶段"></ol>
+            <progress id="creation-progress" aria-label="制作进度" max="1" hidden></progress>
+            <div class="production-bar" id="creation-progress-track" aria-hidden="true" hidden>
+              <div class="production-bar-fill" id="creation-progress-bar"></div>
+            </div>
+            <div class="production-stage-bar">
+              <div class="production-stage-meta">
+                <span class="production-page-badge" id="creation-stage-page">预览舞台</span>
+                <span class="production-state-chip" id="creation-stage-chip">准备中</span>
+              </div>
+              <div class="production-stage-tools">
+                <div class="compare-toggle" id="creation-compare" role="group" aria-label="对比视图" hidden>
+                  <button type="button" id="creation-mode-rebuilt" aria-pressed="true">成品稿</button>
+                  <button type="button" id="creation-mode-source" aria-pressed="false">原稿对照</button>
+                </div>
+                <button type="button" class="btn" id="creation-zoom" hidden>放大</button>
+              </div>
+            </div>
+            <div class="production-stage-wrap" id="creation-stage-wrap">
+              <div class="stage-draft-canvas is-compact" id="creation-live-board" aria-live="polite" hidden></div>
+              <img id="creation-slide" alt="" hidden>
+              <div class="production-scan-overlay" id="creation-scan-overlay" hidden>
+                <div class="production-scan-line"></div>
+                <div class="production-scan-pill">
+                  <span class="production-scan-dot"></span>
+                  <span id="creation-scan-text">正在处理页面…</span>
+                </div>
+              </div>
+              <div class="stage-arrival-toast" id="creation-live-dock" hidden></div>
+              <p class="production-placeholder-msg" id="creation-preview-note" hidden></p>
+            </div>
+            <div class="production-filmstrip" id="creation-filmstrip" aria-label="页面缩略图" hidden></div>
+            <div class="preview-nav" id="creation-page-nav" hidden>
+              <button type="button" class="btn" id="creation-prev">上一页</button>
+              <span id="creation-page-count"></span>
+              <button type="button" class="btn" id="creation-next">下一页</button>
+            </div>
+            <section id="creation-activity" class="creation-activity" aria-labelledby="creation-activity-title" hidden>
+              <h4 id="creation-activity-title">实时制作过程</h4>
+              <ol id="activity-list" role="log" aria-label="制作动作"></ol>
+            </section>
+          </div>
+          <div class="creation-drawer-actions">
+            <button type="button" class="btn" id="creation-stop" hidden>停止制作</button>
+            <button type="button" class="btn" id="creation-open-work" hidden>预览与精修</button>
+            <button type="button" class="btn" id="creation-copy-draft" hidden>修改后另存</button>
+            <a id="creation-download" class="btn primary preview-download" hidden>下载 PPTX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page creation" id="view-production" hidden>
+      <div class="creation-header">
+        <div><h2 id="production-title">制作进度</h2></div>
+        <button class="btn" id="production-tasks" type="button">我的任务</button>
+      </div>
+      <section class="process-panel" id="production-status" aria-label="制作进度">
+        <ol id="production-milestones" class="studio-milestones" aria-label="出稿阶段"></ol>
+        <div class="production-head-line">
+          <strong id="production-stage" role="status"></strong>
+          <div class="production-meta-right">
+            <span id="production-progress-pct" class="production-pct"></span>
+            <span id="production-time"></span>
+          </div>
+        </div>
+        <div id="production-detail"></div>
+        <div id="production-review" hidden></div>
+        <div class="production-bar" aria-hidden="true">
+          <div class="production-bar-fill" id="production-progress-bar"></div>
+        </div>
+      </section>
+      <div class="production-grid">
+        <div class="production-main">
+          <div class="production-stage-bar">
+            <div class="production-stage-meta">
+              <span class="production-page-badge" id="production-stage-page">预览舞台</span>
+              <span class="production-state-chip" id="production-stage-chip">准备中</span>
+            </div>
+            <div class="production-stage-tools">
+              <div class="compare-toggle" id="production-compare" role="group" aria-label="对比视图" hidden>
+                <button type="button" id="production-mode-rebuilt" aria-pressed="true">重建稿</button>
+                <button type="button" id="production-mode-source" aria-pressed="false">原图对照</button>
+              </div>
+              <button type="button" class="btn" id="production-zoom" hidden>放大预览</button>
+            </div>
+          </div>
+          <div class="production-stage-wrap" id="production-stage-wrap">
+            <div class="stage-draft-canvas" id="production-live-board" aria-live="polite" hidden></div>
+            <img id="production-slide" alt="" hidden>
+            <div class="production-scan-overlay" id="production-scan-overlay" hidden>
+              <div class="production-scan-line"></div>
+              <div class="production-scan-pill">
+                <span class="production-scan-dot"></span>
+                <span id="production-scan-text">正在处理页面…</span>
+              </div>
+            </div>
+            <div class="stage-arrival-toast" id="production-live-dock" hidden></div>
+            <p class="production-placeholder-msg" id="production-placeholder" hidden></p>
+            <button type="button" class="stage-arrow prev" id="production-stage-prev" aria-label="上一页" disabled>‹</button>
+            <button type="button" class="stage-arrow next" id="production-stage-next" aria-label="下一页" disabled>›</button>
+          </div>
+          <div class="production-filmstrip" id="production-filmstrip" aria-label="页面缩略图" hidden></div>
+          <div class="production-actions-bar">
+            <div class="production-nav-inline" id="production-nav" hidden>
+              <button class="btn" id="production-prev" type="button">上一页</button>
+              <span id="production-page"></span>
+              <button class="btn" id="production-next" type="button">下一页</button>
+            </div>
+            <div class="production-cta-group">
+              <button class="btn" id="production-stop" type="button" hidden>停止制作</button>
+              <button class="btn primary" id="production-retry" type="button" hidden>重试制作</button>
+              <button class="btn" id="production-preview" type="button" hidden>预览与精修</button>
+              <button class="btn" id="production-copy-draft" type="button" hidden>修改后另存</button>
+              <button class="btn primary" id="production-open-templates" type="button" hidden>前往模板广场查看</button>
+              <a class="btn primary" id="production-download" hidden>下载 PPTX</a>
+            </div>
+          </div>
+        </div>
+        <section class="production-timeline" aria-label="实时制作过程">
+          <div class="production-timeline-head">
+            <h4>实时制作过程</h4>
+            <span class="production-timeline-badge" id="production-timeline-badge">进行中</span>
+          </div>
+          <ol id="production-activity" role="log" aria-label="制作动作"></ol>
+        </section>
+      </div>
+    </section>
+
+    <dialog class="prod-lightbox" id="production-lightbox" aria-label="高清页面预览">
+      <div class="prod-lightbox-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <strong id="production-lightbox-title" style="font-size:14px">第 1 页预览</strong>
+          <div class="compare-toggle" id="production-lightbox-compare" hidden>
+            <button type="button" id="production-lb-rebuilt" aria-pressed="true">重建稿</button>
+            <button type="button" id="production-lb-source" aria-pressed="false">原图对照</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" class="btn" id="production-lb-prev">上一页</button>
+          <button type="button" class="btn" id="production-lb-next">下一页</button>
+          <button type="button" class="btn" id="production-lb-close">关闭</button>
+        </div>
+      </div>
+      <div class="prod-lightbox-body">
+        <img id="production-lightbox-img" alt="">
+      </div>
+    </dialog>
+
+    <!-- 模板广场 -->
+    <section class="page gallery" id="view-templates" hidden>
+      <div class="page-head">
+        <div>
+          <h2>模板广场</h2>
+          <p class="gallery-lead">四类模板各司其职、跨类可自由拼装；日常 16:9 汇报也可不选模板直接创作。</p>
+        </div>
+        <label class="template-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="template-search" type="search" aria-label="搜索模板" placeholder="搜索用途、品牌或画幅">
+        </label>
+      </div>
+      <div id="template-filters" class="template-filters" role="group" aria-label="模板类别"></div>
+      <div id="template-combo" class="combo-bar" aria-label="模板拼装组合"></div>
+      <p id="template-status" class="template-status" role="status"></p>
+      <div id="tgrid"></div>
+    </section>
+
+    <section class="page task-page" id="view-tasks" aria-labelledby="task-heading" hidden>
+      <div class="task-inner">
+        <header class="task-masthead">
+          <div class="task-head-copy">
+            <span class="home-eyebrow">任务中心</span>
+            <h2 id="task-heading">我的任务</h2>
+            <p class="task-sub">追踪制作进度、回看历史记录，一键预览或下载最新交付。</p>
+          </div>
+          <button class="btn primary task-create" id="task-create" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+            新建创作
+          </button>
+        </header>
+
+        <div class="task-toolbar">
+          <div class="task-tabs" id="task-tabs" role="tablist" aria-label="按状态筛选任务">
+            <button type="button" class="task-tab is-active" role="tab" aria-selected="true" data-task-state="all">全部 <span class="task-tab-count" data-count-for="all"></span></button>
+            <button type="button" class="task-tab" role="tab" aria-selected="false" data-task-state="active"><span class="task-tab-dot" aria-hidden="true"></span>进行中 <span class="task-tab-count" data-count-for="active"></span></button>
+            <button type="button" class="task-tab" role="tab" aria-selected="false" data-task-state="done">已完成 <span class="task-tab-count" data-count-for="done"></span></button>
+            <button type="button" class="task-tab" role="tab" aria-selected="false" data-task-state="cancelled">已取消 <span class="task-tab-count" data-count-for="cancelled"></span></button>
+          </div>
+          <select id="task-filter" class="sr-only" aria-label="按状态筛选任务" tabindex="-1">
+            <option value="all">全部状态</option>
+            <option value="active">进行中</option>
+            <option value="done">已完成</option>
+            <option value="cancelled">已取消</option>
+          </select>
+          <div class="task-search" role="search" aria-label="任务搜索">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="task-search" type="search" aria-label="按标题搜索任务" placeholder="搜索任务标题…">
+            <button class="task-search-clear" id="task-search-clear" type="button" aria-label="清除搜索" hidden>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="task-count" class="task-result-note" role="status" hidden></p>
+        <p id="task-status" role="status"></p>
+        <div id="task-failure" class="task-failure" role="group" aria-label="处理最近未完成的任务" hidden>
+          <p role="status"><strong>最近提交的任务未完成</strong><span id="task-failure-title"></span></p>
+          <div class="task-failure-actions">
+            <button type="button" class="btn" id="task-failure-details">查看详情</button>
+            <button type="button" class="btn" id="task-failure-dismiss" aria-label="忽略本次失败提醒">忽略</button>
+          </div>
+        </div>
+        <div id="task-empty" class="task-empty" hidden></div>
+        <div id="task-list"></div>
+      </div>
+    </section>
+    <section class="page" id="view-works" hidden>
+      <div class="page-head">
+        <div>
+          <h2>我的作品</h2>
+          <p class="hint">预览和下载已生成的演示。</p>
+        </div>
+        <label class="template-search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="work-search" type="search" placeholder="按标题搜索作品" aria-label="按标题搜索作品">
+        </label>
+      </div>
+      <div id="live"></div>
+      <div class="work-library">
+        <p class="work-count" id="work-count" role="status">正在加载作品…</p>
+        <div class="work-grid" id="wlist"></div>
+      </div>
+    </section>
+
+    <!-- 企业管理后台（仅企业模式管理员可见） -->
+    <section class="page admin-page" id="view-admin" aria-labelledby="admin-heading" hidden>
+      <div class="admin-inner">
+        <header class="admin-head">
+          <div>
+            <span class="home-eyebrow">企业治理中心</span>
+            <h2 id="admin-heading">管理后台</h2>
+            <p class="admin-sub">查看全公司使用概览、管理员工权限与日额度、调整热生效全局策略、治理共享模板与导出审计日志。</p>
+          </div>
+          <div class="admin-head-actions">
+            <span class="admin-state-pill" id="admin-state-pill">运行正常</span>
+            <button type="button" class="btn" id="admin-refresh">刷新数据</button>
+          </div>
+        </header>
+
+        <div class="admin-toolbar">
+          <div class="admin-tabs" role="tablist" aria-label="管理模块">
+            <button type="button" class="admin-tab is-active" role="tab" aria-selected="true" data-admin-tab="overview">概览与运维</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="users">员工与额度</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="policy">全局策略</button>
+            <button type="button" class="admin-tab" role="tab" aria-selected="false" data-admin-tab="governance">模板与审计</button>
+          </div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="overview">
+          <div id="admin-overview-body"></div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="users" hidden>
+          <div class="admin-filter-row">
+            <div class="admin-filter-group">
+              <div class="admin-field" style="margin-bottom:0;min-width:220px">
+                <input id="admin-user-search" type="search" aria-label="搜索员工" placeholder="按姓名、账号、部门或备注搜索…">
+              </div>
+              <div class="admin-field" style="margin-bottom:0">
+                <select id="admin-user-role-filter" aria-label="按角色筛选">
+                  <option value="all">全部角色</option>
+                  <option value="admin">管理员</option>
+                  <option value="member">普通成员</option>
+                </select>
+              </div>
+              <div class="admin-field" style="margin-bottom:0">
+                <select id="admin-user-status-filter" aria-label="按状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="active">正常</option>
+                  <option value="disabled">已停用</option>
+                </select>
+              </div>
+            </div>
+            <span class="admin-note" id="admin-users-count"></span>
+          </div>
+          <div class="admin-table-wrap" id="admin-users-table"></div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="policy" hidden>
+          <div id="admin-policy-body"></div>
+        </div>
+
+        <div class="admin-panel" data-admin-panel="governance" hidden>
+          <section class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>共享模板治理</h3>
+                <p class="admin-card-desc">控制员工提取或系统内建模板的可见范围：私有模板仅归属者可见，共享模板对全公司开放。</p>
+              </div>
+              <label class="admin-note" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+                <input type="checkbox" id="admin-show-all-templates" style="accent-color:var(--violet)">
+                包含系统内建模板
+              </label>
+            </div>
+            <div class="admin-table-wrap" id="admin-templates-list"></div>
+          </section>
+
+          <section class="admin-card">
+            <div class="admin-card-head">
+              <div>
+                <h3>审计日志</h3>
+                <p class="admin-card-desc">记录登录、策略修改、权限变更、模板治理及越权拦截事件，支持按分类筛选与 CSV 导出。</p>
+              </div>
+              <button type="button" class="btn" id="admin-audit-export">导出 CSV</button>
+            </div>
+            <div class="admin-filter-row">
+              <div class="admin-filter-group" role="group" aria-label="审计日志分类">
+                <button type="button" class="admin-chip is-active" data-audit-cat="all">全部</button>
+                <button type="button" class="admin-chip" data-audit-cat="auth">登录认证</button>
+                <button type="button" class="admin-chip" data-audit-cat="admin">管理操作</button>
+                <button type="button" class="admin-chip" data-audit-cat="security">安全拦截</button>
+              </div>
+            </div>
+            <div class="admin-table-wrap" id="admin-audit-table"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog class="drawer" id="drawer" aria-labelledby="template-title"></dialog>
+
+<dialog class="style-dialog" id="style-dialog" aria-labelledby="style-dialog-title">
+  <header class="style-dialog-head">
+    <div>
+      <h2 id="style-dialog-title">选择视觉风格</h2>
+      <p>18 套 PPT Master 官方视觉体系，也可由 AI 按内容自动推荐</p>
+    </div>
+    <button type="button" class="btn work-preview-close" id="style-dialog-close" aria-label="关闭风格画廊" autofocus>×</button>
+  </header>
+  <div class="style-tabs" id="style-tabs" role="group" aria-label="风格分组"></div>
+  <div class="style-body"><div class="style-grid" id="style-grid"></div></div>
+</dialog>
+
+<dialog class="work-preview" id="work-preview" aria-labelledby="work-preview-title">
+  <header class="work-preview-header">
+    <h2 id="work-preview-title"></h2>
+    <div class="work-preview-actions">
+      <button type="button" class="btn" id="work-preview-notes-toggle" aria-pressed="false" hidden>演讲备注</button>
+      <details class="work-export-wrap" id="work-preview-exports" hidden>
+        <summary class="btn primary">下载版本 ▾</summary>
+        <div class="work-export-menu" id="work-preview-export-menu"></div>
+      </details>
+      <a class="btn primary" id="work-preview-download" hidden>下载 PPTX</a>
+      <button type="button" class="btn work-preview-close" id="work-preview-close" aria-label="关闭预览" autofocus>×</button>
+    </div>
+  </header>
+  <div class="work-preview-body">
+    <div class="work-preview-stage">
+      <img id="work-preview-image" alt="">
+      <p id="work-preview-error" role="status" hidden>这页暂时无法加载，可以切换查看其他页。</p>
+    </div>
+    <div class="work-preview-controls" id="work-preview-controls">
+      <button type="button" class="btn" id="work-preview-prev">上一页</button>
+      <strong id="work-preview-count" aria-live="polite"></strong>
+      <button type="button" class="btn" id="work-preview-next">下一页</button>
+    </div>
+    <div class="work-preview-thumbstrip" id="work-preview-thumbs" role="group" aria-label="幻灯片缩略图"></div>
+    <div class="work-tool-bar" id="work-tool-bar" aria-label="作品精修与交付" hidden>
+      <button class="btn primary" id="work-edit-visual" type="button">在线精修</button>
+      <button class="btn" id="work-redo" type="button" aria-expanded="false">AI 重做本页</button>
+      <button class="btn" id="work-pdf" type="button">导出 PDF</button>
+      <button class="btn" id="work-png" type="button">导出 PNG 压缩包</button>
+      <button class="btn" id="work-narration" type="button">补配 AI 旁白</button>
+    </div>
+    <form class="work-refinement" id="work-redo-panel" hidden>
+      <label>本页修改意见<textarea id="work-redo-text" maxlength="2000" required placeholder="例如：加大结论字号，把三项指标排成一行"></textarea></label>
+      <label>制作模型<select id="work-redo-model"></select></label>
+      <button class="btn primary" type="submit">重做第 <span id="work-redo-page"></span> 页</button>
+    </form>
+    <p id="work-postprocess-status" role="status" hidden></p>
+    <div class="work-preview-notes" id="work-preview-notes" hidden></div>
+  </div>
+</dialog>
+
+<dialog class="slide-studio-editor" id="slide-studio-editor" aria-labelledby="sse-title">
+  <header class="sse-topbar">
+    <div class="sse-topbar-left">
+      <button type="button" class="btn sse-back-btn sse-tip-left" id="sse-close" data-tip="返回作品预览 (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>返回</span>
+      </button>
+      <h2 id="sse-title">在线精修</h2>
+      <span class="sse-pill is-native" id="sse-native-badge" hidden>原稿保真模式</span>
+      <span class="sse-pill is-dirty" id="sse-change-badge" hidden>未保存</span>
+    </div>
+    <div class="sse-topbar-center" role="toolbar" aria-label="画布快捷操作">
+      <div class="sse-tool-group">
+        <button type="button" class="btn sse-tool-btn" id="sse-undo" data-tip="撤销上一步 (⌘/Ctrl + Z)" data-tip-disabled="暂无可撤销操作" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span class="sse-tool-label">撤销</span>
+        </button>
+        <button type="button" class="btn sse-tool-btn" id="sse-redo" data-tip="重做上一步 (⌘/Ctrl + Shift + Z)" data-tip-disabled="暂无可重做操作" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 14 5-5-5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <span class="sse-tool-label">重做</span>
+        </button>
+      </div>
+      <span class="sse-divider" aria-hidden="true"></span>
+      <div class="sse-tool-group">
+        <button type="button" class="btn sse-tool-btn" id="sse-layer-front" data-tip="置于顶层 · 移到最上方" data-tip-disabled="置于顶层（请先选中画布元素）" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5h14M12 9v10M8 13l4-4 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sse-tool-label">置顶</span>
+        </button>
+        <button type="button" class="btn sse-tool-btn" id="sse-layer-back" data-tip="置于底层 · 移到最下方" data-tip-disabled="置于底层（请先选中画布元素）" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19h14M12 5v10M8 11l4 4 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sse-tool-label">置底</span>
+        </button>
+        <button type="button" class="btn sse-tool-btn" id="sse-duplicate" data-tip="复制选中元素 (⌘/Ctrl + D)" data-tip-disabled="复制元素（请先选中画布元素）" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M14 11.5v5M11.5 14h5M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="sse-tool-label">复制</span>
+        </button>
+        <button type="button" class="btn sse-tool-btn is-danger" id="sse-delete" data-tip="删除选中元素 (Delete)" data-tip-disabled="删除元素（请先选中画布元素）" disabled>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="sse-tool-label">删除</span>
+        </button>
+      </div>
+      <span class="sse-divider" aria-hidden="true"></span>
+      <button type="button" class="btn sse-tool-btn sse-snap-btn" id="sse-snap" aria-pressed="true" data-tip="开启/关闭拖拽智能参考线吸附">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h4m8 0h4M12 4v4m0 8v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>对齐吸附</span>
+      </button>
+    </div>
+    <div class="sse-topbar-right">
+      <button type="button" class="btn primary sse-save-btn sse-tip-right" id="sse-save" data-tip="保存所有修改并发布新版 PPTX (⌘/Ctrl + S)" data-tip-disabled="暂无未保存的修改" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="sse-save-label">保存并发布新版</span>
+      </button>
+    </div>
+  </header>
+  <div class="sse-workspace">
+    <div class="sse-rail-wrap" id="sse-rail-wrap">
+      <aside class="sse-rail" id="sse-rail" aria-label="幻灯片列表">
+        <div class="sse-rail-head">
+          <strong id="sse-slide-count">页面</strong>
+          <span class="sse-rail-hint">拖拽排序</span>
+        </div>
+        <div class="sse-slide-list" id="sse-slide-list"></div>
+      </aside>
+      <button type="button" class="sse-rail-handle" id="sse-rail-toggle" aria-label="收起页面栏" aria-controls="sse-rail" aria-expanded="true" data-tip="收起页面栏 (⌘/Ctrl + \)">
+        <svg class="sse-rail-wing" viewBox="0 0 18 68" fill="none" aria-hidden="true">
+          <path class="sse-rail-wing-fill" d="M0 0C0 11 17 12.5 17 23V45C17 55.5 0 57 0 68Z"/>
+          <path class="sse-rail-wing-stroke" d="M.5 0C.5 11 17 12.5 17 23V45C17 55.5 .5 57 .5 68"/>
+        </svg>
+        <svg class="sse-rail-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M14.5 7 9.5 12l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sse-canvas-shell">
+      <main class="sse-canvas-viewport" id="sse-canvas-viewport">
+        <div class="sse-canvas-notice" id="sse-canvas-notice" hidden></div>
+        <div class="sse-stage-wrap" id="sse-stage-wrap">
+          <div class="sse-svg-stage" id="sse-svg-stage"></div>
+          <div class="sse-overlay" id="sse-overlay"></div>
+        </div>
+      </main>
+      <div class="sse-zoom-hud" id="sse-zoom-hud" role="group" aria-label="画布缩放控制">
+        <button type="button" class="sse-hud-btn" id="sse-zoom-out" data-tip="缩小画布 (⌘/Ctrl + -)" aria-label="缩小画布">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="sse-hud-menu-wrap">
+          <button type="button" class="sse-hud-pct" id="sse-zoom-pct" aria-haspopup="menu" aria-expanded="false" data-tip="选择缩放比例">
+            <span id="sse-zoom-value">100%</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="sse-hud-menu" id="sse-zoom-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-zoom-preset="fit"><span>适应画布</span><kbd>⌘0</kbd></button>
+            <button type="button" role="menuitem" data-zoom-preset="0.5"><span>50%</span></button>
+            <button type="button" role="menuitem" data-zoom-preset="0.75"><span>75%</span></button>
+            <button type="button" role="menuitem" data-zoom-preset="1"><span>100%</span><kbd>⌘1</kbd></button>
+            <button type="button" role="menuitem" data-zoom-preset="1.5"><span>150%</span></button>
+            <button type="button" role="menuitem" data-zoom-preset="2"><span>200%</span></button>
+            <button type="button" role="menuitem" data-zoom-preset="3"><span>300%</span></button>
+          </div>
+        </div>
+        <button type="button" class="sse-hud-btn" id="sse-zoom-in" data-tip="放大画布 (⌘/Ctrl + +)" aria-label="放大画布">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <span class="sse-hud-sep" aria-hidden="true"></span>
+        <button type="button" class="sse-hud-fit" id="sse-zoom-fit" data-tip="适应画布 (⌘/Ctrl + 0)">适应</button>
+      </div>
+    </div>
+    <aside class="sse-inspector" aria-label="属性检查器">
+      <div class="sse-inspector-head"><strong>属性检查器</strong></div>
+      <div class="sse-inspector-body" id="sse-inspector-body"></div>
+    </aside>
+  </div>
+  <footer class="sse-statusbar">
+    <span id="sse-status" role="status"></span>
+    <span class="sse-shortcut-hint">双指捏合 / ⌘+滚轮缩放 · 空格拖拽画布 · 双击改字/换图 · ⌘/Ctrl+S 保存</span>
+  </footer>
+  <div class="sse-context-menu" id="sse-context-menu" hidden></div>
+  <input type="file" id="sse-image-file" accept="image/png,image/jpeg,image/webp" hidden>
+</dialog>
+
+<dialog id="help-dialog" class="help-dialog" aria-labelledby="help-dialog-title">
+  <header class="help-head">
+    <div class="help-head-brand">
+      <span class="help-brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M4 16 27 4v8l-15 8v10l15-8v9L4 43Z" fill="#fff"/>
+          <path d="M27 4 44 13v27l-17-9v-9l9 4.8v-9.6L27 12Z" fill="#d4c7ff"/>
+        </svg>
+      </span>
+      <div>
+        <h2 id="help-dialog-title">PPT Studio 使用指南</h2>
+        <p>从文档、图片或创意出发，生成并在线精修原生可编辑 PPTX</p>
+      </div>
+    </div>
+    <button type="button" class="btn help-close-icon" id="help-close" aria-label="关闭使用指南" autofocus>×</button>
+  </header>
+  <div class="help-tabs" role="tablist" aria-label="指南分类">
+    <button type="button" class="help-tab is-active" role="tab" aria-selected="true" data-help-tab="start">快速上手</button>
+    <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="modes">场景与格式</button>
+    <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="keys">快捷键</button>
+    <button type="button" class="help-tab" role="tab" aria-selected="false" data-help-tab="status">服务状态</button>
+  </div>
+  <div class="help-body">
+    <section class="help-panel" data-help-panel="start">
+      <div class="help-steps">
+        <article class="help-step">
+          <span class="help-step-num">01</span>
+          <h3>输入需求或拖入资料</h3>
+          <p>在创作台描述主题与受众，或直接拖入文档、旧稿、截图与网页链接；可搭配 18 套视觉风格、模板组合及 AI 配图/原生图表/旁白等增强能力。</p>
+        </article>
+        <article class="help-step">
+          <span class="help-step-num">02</span>
+          <h3>在线精修工作台</h3>
+          <p>成稿后在「我的作品」点<strong>在线精修</strong>，或在预览中<strong>双击幻灯片</strong>直达当前页：支持原位多行改字、拖拽缩放对齐、本地换图、调页序与多步撤销。</p>
+        </article>
+        <article class="help-step">
+          <span class="help-step-num">03</span>
+          <h3>多格式一键交付</h3>
+          <p>每次发布自动保留历史版本，随时下载原生可编辑 <code>.pptx</code>、保留原画幅的多页 PDF、高清 PNG 压缩包，或查看讲稿与补配 AI 旁白。</p>
+        </article>
+      </div>
+
+      <div class="help-compare">
+        <div class="help-card">
+          <div class="help-card-head">
+            <strong>快速制作</strong>
+            <span class="help-pill">一步直出</span>
+          </div>
+          <p>跳过多轮对话确认，直接按需求、资料与参数出稿，可在进度页实时看逐页渲染。适合已有明确文档/旧稿或需要快速拿稿的场景。</p>
+        </div>
+        <div class="help-card">
+          <div class="help-card-head">
+            <strong>深度制作</strong>
+            <span class="help-pill is-accent">两段确认 + 多轮修订</span>
+          </div>
+          <p>先对齐受众与核心观点，再给出 2–3 套配色视觉方向与逐页大纲确认卡，确认后制稿，并在同一会话内持续对话改稿。</p>
+        </div>
+      </div>
+
+      <div class="help-tips">
+        <h4>高效技巧</h4>
+        <ul>
+          <li><strong>跨类组合模板</strong>：在「模板广场」可按类别混搭「内容打法 + 页面版式 + 设计 Skill」（每类最多 1 套）。</li>
+          <li><strong>断点续跑不白等</strong>：长任务遇额度上限或异常中断时会自动保留已完成的页面草稿，在「我的任务」点重试可接着做。</li>
+          <li><strong>离页安心等待</strong>：提交后可切换标签页处理其他工作，任务完成会发桌面通知并在「我的任务」标出未读成稿。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="help-panel" data-help-panel="modes" hidden>
+      <p class="help-lead">根据手头材料选择对应入口，点击卡片可直接切到该模式开始制作。</p>
+      <div class="help-mode-grid" id="help-modes"></div>
+    </section>
+
+    <section class="help-panel" data-help-panel="keys" hidden>
+      <div class="help-keys-grid">
+        <div class="help-card">
+          <h4>创作台与预览</h4>
+          <dl class="help-key-list">
+            <div><dt><kbd>⌘ / Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>快速发送制作需求</dd></div>
+            <div><dt>拖入文件</dt><dd>直接上传参考文档、旧稿或图片</dd></div>
+            <div><dt><kbd>←</kbd> / <kbd>→</kbd></dt><dd>作品预览切换上一页 / 下一页</dd></div>
+            <div><dt><kbd>Home</kbd> / <kbd>End</kbd></dt><dd>跳至封面页 / 末页</dd></div>
+            <div><dt>双击预览页</dt><dd>直达「在线精修」并定位当前页</dd></div>
+          </dl>
+        </div>
+        <div class="help-card">
+          <h4>在线精修工作台</h4>
+          <dl class="help-key-list">
+            <div><dt>双击文字</dt><dd>原位多行改字（<kbd>⌘ / Ctrl</kbd> + <kbd>Enter</kbd> 确认）</dd></div>
+            <div><dt><kbd>⌘ / Ctrl</kbd> + <kbd>S</kbd></dt><dd>保存并发布新版 PPTX</dd></div>
+            <div><dt><kbd>⌘ / Ctrl</kbd> + <kbd>Z</kbd></dt><dd>撤销（加 <kbd>Shift</kbd> 重做）</dd></div>
+            <div><dt><kbd>↑ ↓ ← →</kbd></dt><dd>1px 精细微调（加 <kbd>Shift</kbd> 为 10px）</dd></div>
+            <div><dt><kbd>⌘ / Ctrl</kbd> + 滚轮 / <kbd>±</kbd> / <kbd>0</kbd></dt><dd>缩放画布（<kbd>0</kbd> 适应画布，<kbd>1</kbd> 为 100%）</dd></div>
+            <div><dt><kbd>Space</kbd> + 拖拽</dt><dd>抓手平移画布视口</dd></div>
+            <div><dt><kbd>⌘ / Ctrl</kbd> + <kbd>\</kbd></dt><dd>收起 / 展开左侧页面栏</dd></div>
+            <div><dt><kbd>Delete</kbd> / 框选</dt><dd>删除选中元素 / 批量多选对齐分布</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="help-panel" data-help-panel="status" hidden>
+      <p class="help-lead">实时查看当前工作区已开启的创作能力；未开启项不影响基础制稿与 PPTX 导出，如需开启请联系管理员。</p>
+      <div class="help-cap-grid" id="help-capabilities">
+        <div class="help-cap-loading">正在检测服务状态…</div>
+      </div>
+      <div class="help-tips">
+        <h4>常见问题</h4>
+        <ul>
+          <li><strong>模型额度达上限</strong>：创作台顶部会自动提示恢复时间，点击「切换模型」可立即改用其他可用模型继续制作。</li>
+          <li><strong>长任务意外中断</strong>：已完成的页面草稿会自动保留，在「我的任务」点重试即可从断点继续，无需从头等待。</li>
+          <li><strong>精修后想找回旧版</strong>：每次发布新版后，历史版本会自动保留在作品预览右上角的「下载版本」菜单中。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <footer class="help-foot">
+    <span>PPT Studio · 原生可编辑演示创作平台</span>
+    <button type="button" class="btn primary" id="help-done">知道了</button>
+  </footer>
+</dialog>
+<dialog id="job-dialog" class="p0-dialog task-dialog" aria-labelledby="job-dialog-title">
+  <header>
+    <h2 id="job-dialog-title">任务记录</h2>
+    <form method="dialog"><button class="btn task-dialog-close" aria-label="关闭任务记录" autofocus>×</button></form>
+  </header>
+  <div id="job-details" class="task-dialog-body"></div>
+</dialog>
+<dialog class="admin-dialog" id="admin-quota-dialog" aria-labelledby="admin-quota-title">
+  <header class="admin-dialog-head">
+    <h3 id="admin-quota-title">调整个人额度</h3>
+    <button type="button" class="btn" id="admin-quota-close" aria-label="关闭弹窗">×</button>
+  </header>
+  <form id="admin-quota-form">
+    <div class="admin-dialog-body">
+      <div class="admin-field">
+        <label>每日 AI 制作额度策略</label>
+        <div class="admin-radio-group">
+          <label class="admin-radio-opt">
+            <input type="radio" name="admin-quota-mode" value="inherit" checked>
+            <span>沿用公司全局默认额度</span>
+          </label>
+          <label class="admin-radio-opt">
+            <input type="radio" name="admin-quota-mode" value="custom">
+            <span>特批固定每日额度</span>
+          </label>
+          <label class="admin-radio-opt">
+            <input type="radio" name="admin-quota-mode" value="unlimited">
+            <span>不限每日制作次数</span>
+          </label>
+        </div>
+      </div>
+      <div class="admin-field" id="admin-quota-custom-wrap" hidden>
+        <label for="admin-quota-custom">特批每日上限（份/天）</label>
+        <input id="admin-quota-custom" type="number" min="1" max="1000" value="20">
+      </div>
+      <div class="admin-field">
+        <label for="admin-quota-conc">个人同时制作任务上限（留空则沿用全局）</label>
+        <input id="admin-quota-conc" type="number" min="0" max="20" placeholder="留空表示沿用全局策略，填 0 表示不限">
+      </div>
+      <div class="admin-field" style="margin-bottom:0">
+        <label for="admin-quota-note">审批备注（可选）</label>
+        <input id="admin-quota-note" type="text" maxlength="120" placeholder="例如：市场部发布会冲刺临时提额">
+      </div>
+    </div>
+    <footer class="admin-dialog-foot">
+      <button type="button" class="btn" id="admin-quota-cancel">取消</button>
+      <button type="submit" class="btn primary" id="admin-quota-save">保存配置</button>
+    </footer>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

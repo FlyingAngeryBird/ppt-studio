@@ -1,0 +1,24 @@
+[Unit]
+Description=PPT Studio Enterprise Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pptstudio
+Group=pptstudio
+WorkingDirectory=/opt/ppt-studio
+Environment=PORT=7900
+Environment=PPT_STUDIO_HOST=127.0.0.1
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/opt/ppt-studio/studio/.env
+ExecStart=/opt/ppt-studio/ppt-master/.venv/bin/python /opt/ppt-studio/studio/server.py 7900
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=30
+LimitNOFILE=65536
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

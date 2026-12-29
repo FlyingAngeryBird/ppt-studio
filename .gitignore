@@ -1,0 +1,37 @@
+# Local credentials. Only checked-in examples are allowed.
+**/.env
+**/.env.*
+.session-secret
+.session-secret-*
+!.env.example
+!ppt-master/.env.example
+!studio/.env.example
+!ppt-master/skills/ppt-master/.env.example
+
+# Installed dependencies and private Harness state
+.venv/
+/ppt-master/.venv/
+/engine/node_modules/
+/engine/.dsh-home/*
+
+# Studio runtime data
+/studio/.jobs/
+/studio/.test-tmp/
+/studio/*.db*
+/studio/*.sqlite*
+/studio/*.log
+/data/
+
+# Uploads, user projects, and locally extracted templates
+/ppt-master/inputs/*
+/ppt-master/projects/*
+/ppt-master/projects/
+/ppt-master/skills/ppt-master/templates/local/
+
+# Unreferenced upstream demo media retained on disk
+/ppt-master/docs/assets/hero-liziqi-colors.gif
+
+# Python and operating system artifacts
+__pycache__/
+*.pyc
+.DS_Store
