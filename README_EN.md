@@ -16,11 +16,44 @@
   <a href="README.md">简体中文</a> | <strong>English</strong> | <a href="THIRD_PARTY_NOTICES.md">Third-Party Notices</a> | <a href="studio/API.md">API Reference</a>
 </p>
 
+<p align="center">
+  <img src="docs/assets/screenshots/home-composer.png" alt="PPT Studio Home Composer" width="100%">
+</p>
+
 ---
 
 **PPT Studio** is a full-featured local-first and enterprise-ready AI presentation platform. It turns prompts, uploaded documents, URLs, slide images, and legacy `.pptx` files into **native, fully editable PowerPoint (`.pptx`) decks** with native charts, native tables, speaker notes, live preview, an in-browser visual editor, and OS-level task sandboxing.
 
 > Slide generation and native PPTX compilation are powered by [PPT Master](https://github.com/hugohe3/ppt-master) (MIT), and headless agent execution is powered by [DeepSeek Harness CLI (`@deepseek-ai/dsh`)](https://github.com/deepseek-ai/deepseek-harness) (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for complete attributions, local patch disclosures, and license boundaries.
+
+---
+
+## Visual Walkthrough
+
+### Universal Dual-Engine 2.0 · Multi-Style Native Slide Showcase
+5 base themes, 18 visual style palettes, and 19 parametric layouts measured with FreeType metrics and compiled directly into editable SVG + native PowerPoint charts & tables.
+
+![Multi-Style Native Slide Showcase](docs/assets/screenshots/showcase-styles.png)
+
+### Interactive Pyramid Blueprint Planning
+In **Standard** mode, align on audience goals first, then inspect and edit slide-by-slide titles, claims, chart/table data, and visual themes before generation.
+
+![Interactive Pyramid Blueprint Planning](docs/assets/screenshots/conversation-blueprint.png)
+
+### Built-in Fullscreen Visual Editor
+Edit finished decks directly in the browser with slide thumbnail drag-reordering, 8-handle resize, smart snap guides, inline text editing, live property inspection, and versioned PPTX republishing.
+
+![Fullscreen Visual Slide Editor](docs/assets/screenshots/visual-editor.png)
+
+### Template Marketplace & Composable Presets
+Compose narrative playbooks, aspect-ratio layouts, brand design skills, and master decks—or extract reusable templates from existing `.pptx` files.
+
+![Template Marketplace](docs/assets/screenshots/templates-gallery.png)
+
+### Enterprise Multi-Tenant Admin Console (`PPT_STUDIO_AUTH_MODE=wecom`)
+Monitor 7-day production trends and model distribution, manage per-user quota overrides, hot-reload model/AI-image policies, govern shared templates, export CSV audit logs, and control graceful drain releases.
+
+![Enterprise Admin Console](docs/assets/screenshots/admin-console.png)
 
 ---
 
